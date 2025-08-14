@@ -2,9 +2,7 @@ package dev.dubin.controller;
 
 import java.time.LocalDate;
 
-import dev.dubin.model.DiarioServicio;
-import dev.dubin.model.Emocion;
-import dev.dubin.model.Momento;
+import dev.dubin.model.*;
 import dev.dubin.view.ConsoleView;
 
 public class MyDiarioApp {
@@ -13,20 +11,12 @@ public class MyDiarioApp {
 
     public static void main(String[] args) {
         diarioServicio.agregarMomento(
-            new Momento("Cumpleaños", "Fui a una fiesta", Emocion.ALEGRIA, LocalDate.now())
-        );
+            new Momento("Cumpleaños", "Fui a una fiesta", Emocion.ALEGRIA, LocalDate.now()));
+    
+        Emocion emocion = view.leerEmocion("Ingrese la emoción para filtrar:");
+        view.mostrarMensaje("Momentos con emoción " + emocion + ":");
+        view.mostrarMomentos(diarioServicio.filtrarPorEmocion(emocion));    
 
-        view.mostrarMensaje("Listado de momentos vividos:");
-        view.mostrarMomentos(diarioServicio.obtenerTodosLosMomentos());
-
-        int id = view.leerEntero("Ingrese el ID del momento a eliminar: ");
-        if (diarioServicio.eliminarMomentoPorId(id)) {
-            view.mostrarMensaje("Momento eliminado.");
-        } else {
-            view.mostrarMensaje("No se encontró un momento con ese ID.");
         }
-
-        view.mostrarMensaje("Momentos después de eliminar:");
-        view.mostrarMomentos(diarioServicio.obtenerTodosLosMomentos());
-    }
 }
+        
