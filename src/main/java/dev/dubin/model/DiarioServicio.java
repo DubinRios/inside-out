@@ -14,7 +14,11 @@ public class DiarioServicio {
         momentos.add(momento);
     }
 
-    public List <Momento> obtenerTodosLosMomentos() {
-        return new ArrayList(momentos);
+    public List<Momento> obtenerTodosLosMomentos() {
+        return new ArrayList<>(momentos);
+    }
+
+    public boolean eliminarMomentoPorId(int id) {
+        return momentos.removeIf(m -> m.getId()  == id);
     }
 }
