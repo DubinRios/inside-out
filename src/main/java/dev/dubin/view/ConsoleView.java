@@ -3,30 +3,50 @@ package dev.dubin.view;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.util.List;
 import java.util.Scanner;
+
+import dev.dubin.model.Emocion;
 
 public class ConsoleView {
     private final Scanner scanner = new Scanner(System.in);
     private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
-    public String leerTexto(String mensaje) {
-        System.out.print(mensaje);
-        return scanner.nextLine();
+    public void mostrarMensaje(String mensaje) {
+        System.out.println(mensaje);
     }
 
-    public LocalDate leerFecha(String mensaje) {
+    public void mostrarMomentos(List<?> momentos) {
+        for (Object momento : momentos) {
+            System.out.println(momento);
+        }
+    }
+
+    // MÉTODO QUE FALTA: lee una emoción del usuario
+    public Emocion leerEmocion(String mensaje) {
+        mostrarMensaje(mensaje);
         while (true) {
-            System.out.print(mensaje);
-            String fechaStr = scanner.nextLine();
+            String input = scanner.nextLine().trim().toUpperCase();
             try {
-                return LocalDate.parse(fechaStr, formatter);
-            } catch (DateTimeParseException e) {
-                System.out.println("Formato de fecha no válido. Intente de nuevo.");
+                return Emocion.valueOf(input);
+            } catch (IllegalArgumentException e) {
+                mostrarMensaje("Emoción no válida. Por favor, intente de nuevo.");
+                mostrarMensaje("Emociones válidas: " + java.util.Arrays.toString(Emocion.values()));
             }
         }
     }
 
-    public void mostrarMensaje(String mensaje) {
-        System.out.println(mensaje);
-    }
+    // MÉTODO QUE FALTA: lee una fecha del usuario
+    public LocalDate leerFecha(String mensaje) {
+        mostrarMensaje(mensaje);
+        while (true) {
+            String input = scanner.nextLine().trim();
+            try {
+                return LocalDate.parse(input, formatter);
+            } catch (DateTimeParseException e) {
+                mostrarMensaje("Formato de fecha no válido. Por favor, use el formato dd/MM/yyyy.");
+            }
 }
+}
+}
+
