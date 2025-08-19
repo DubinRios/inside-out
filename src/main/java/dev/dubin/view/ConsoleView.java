@@ -22,31 +22,35 @@ public class ConsoleView {
         }
     }
 
-    // MÉTODO QUE FALTA: lee una emoción del usuario
     public Emocion leerEmocion(String mensaje) {
         mostrarMensaje(mensaje);
+        for (Emocion e : Emocion.values()) {
+            System.out.println("- " + e);
+        }
+        String entrada = scanner.nextLine().toUpperCase();
+        try {
+            return Emocion.valueOf(entrada);
+        } catch (IllegalArgumentException e) {
+            mostrarMensaje("Emoción no válida, intenta de nuevo.");
+            return leerEmocion(mensaje);
+        }
+    }
+
+    public LocalDate leerFecha(String mensaje) {
         while (true) {
-            String input = scanner.nextLine().trim().toUpperCase();
+            System.out.print(mensaje);
+            String fechaStr = scanner.nextLine();
             try {
-                return Emocion.valueOf(input);
-            } catch (IllegalArgumentException e) {
-                mostrarMensaje("Emoción no válida. Por favor, intente de nuevo.");
-                mostrarMensaje("Emociones válidas: " + java.util.Arrays.toString(Emocion.values()));
+                return LocalDate.parse(fechaStr, formatter);
+            } catch (DateTimeParseException e) {
+                System.out.println("Formato inválido. Use dd/MM/yyyy");
             }
         }
     }
 
-    // MÉTODO QUE FALTA: lee una fecha del usuario
-    public LocalDate leerFecha(String mensaje) {
-        mostrarMensaje(mensaje);
-        while (true) {
-            String input = scanner.nextLine().trim();
-            try {
-                return LocalDate.parse(input, formatter);
-            } catch (DateTimeParseException e) {
-                mostrarMensaje("Formato de fecha no válido. Por favor, use el formato dd/MM/yyyy.");
-            }
-}
-}
+    public String leerTexto(String mensaje) {
+        System.out.print(mensaje);
+        return scanner.nextLine();
+    }
 }
 
